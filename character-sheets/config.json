@@ -1,0 +1,14 @@
+{
+  "id": "example-character-sheets",
+  "title": "Character Sheets Convenience Bot",
+  "description": "Uses a convenience gallery bot name to trigger a character-sheet image workflow.",
+  "triggers": {
+    "delay": "5s",
+    "create": {
+      "input.*.png": "character-sheets"
+    },
+    "update": {
+      "input.*.png": "character-sheets"
+    }
+  }
+}

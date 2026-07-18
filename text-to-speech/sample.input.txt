@@ -1,0 +1,1 @@
+Every folder can be a small, understandable workflow. Add a file, let TIM do the work, and keep the result beside its source.

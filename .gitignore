@@ -1,0 +1,27 @@
+.DS_Store
+_meta/
+_temp/
+_tim/
+**/log.txt
+
+# Generated request and metadata files
+**/*.image.json
+**/*.vision.json
+**/*.tts.json
+**/*.llm.json
+**/*.meta.json
+**/*.transcript.json
+**/*.transcript.txt
+
+# Generated media (source files use the explicit .input.* naming convention)
+**/*.openai.png
+**/*.openai.jpg
+**/*.openai.mp3
+**/*.google.png
+**/*.google.jpg
+**/*.google.mp3
+**/*.anthropic.txt
+**/*.elevenlabs.mp3
+**/*.bytedance.png
+**/*.mp4
+**/character-sheet.*.jpg

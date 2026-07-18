@@ -1,0 +1,35 @@
+{
+  "id": "example-funny-ad",
+  "title": "Funny Ad",
+  "description": "Turns funny ad ideas into compact Seedance-ready commercial scripts using a local prompt.",
+  "triggers": {
+    "create": {
+      "funny.*.txt": "req-text-to-text",
+      "*.llm.json": "ai-llm"
+    },
+    "update": {
+      "funny.*.txt": "req-text-to-text",
+      "*.llm.json": "ai-llm"
+    }
+  },
+  "settings": {
+    "req-text-to-text": {
+      "promptId": "seedance-script",
+      "outputNamingConvention": "sameName"
+    },
+    "ai-llm": {
+      "output": {
+        "provider": "openai",
+        "model": "gpt-5.6"
+      }
+    }
+  },
+  "params": {
+    "duration": "15 seconds",
+    "characters": {
+      "image 1": "main character"
+    },
+    "location": {},
+    "product": {}
+  }
+}

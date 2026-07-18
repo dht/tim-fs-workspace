@@ -1,0 +1,39 @@
+{
+  "id": "example-text-to-speech",
+  "title": "Text to Speech",
+  "description": "Compares speech synthesis outputs across configured text-to-speech providers.",
+  "triggers": {
+    "create": {
+      "*.input.txt": "req-text-to-speech",
+      "*.tts.json": "ai-tts"
+    },
+    "update": {
+      "*.input.txt": "req-text-to-speech",
+      "*.tts.json": "ai-tts"
+    }
+  },
+  "settings": {
+    "ai-tts": {
+      "output": [
+        {
+          "suffix": "elevenlabs",
+          "provider": "elevenlabs",
+          "model": "eleven_v3",
+          "voiceId": "JBFqnCBsd6RMkjVDRZzb",
+          "outputFormat": "mp3_44100_128"
+        },
+        {
+          "suffix": "openai",
+          "provider": "openai",
+          "model": "gpt-4o-mini-tts",
+          "voiceId": "alloy",
+          "outputFormat": "mp3",
+          "instructions": "Speak clearly and naturally. Preserve the tone and pacing implied by the text."
+        }
+      ]
+    },
+    "req-text-to-speech": {
+      "outputNamingConvention": "sameName"
+    }
+  }
+}

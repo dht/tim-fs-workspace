@@ -1,0 +1,30 @@
+{
+  "id": "example-summarize-text",
+  "title": "Summarize Text with a Local Prompt",
+  "description": "Summarizes Markdown source files using a prompt stored inside the watch folder.",
+  "triggers": {
+    "create": {
+      "text.*.txt": "req-text-to-text",
+      "*.llm.json": "ai-llm"
+    },
+    "update": {
+      "text.*.txt": "req-text-to-text",
+      "*.llm.json": "ai-llm"
+    }
+  },
+  "settings": {
+    "req-text-to-text": {
+      "promptId": "summary",
+      "outputNamingConvention": "sameName"
+    },
+    "ai-llm": {
+      "output": {
+        "provider": "openai",
+        "model": "gpt-5.6"
+      }
+    }
+  },
+  "params": {
+    "maxBullets": 5
+  }
+}

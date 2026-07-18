@@ -1,0 +1,46 @@
+{
+  "id": "example-image-to-text",
+  "title": "Image to Text",
+  "description": "Compares image description and OCR-style outputs across configured vision providers.",
+  "triggers": {
+    "create": {
+      "*.input.jpg": "req-image-to-text",
+      "*.input.jpeg": "req-image-to-text",
+      "*.input.png": "req-image-to-text",
+      "*.input.webp": "req-image-to-text",
+      "*.vision.json": "ai-vision"
+    },
+    "update": {
+      "*.input.jpg": "req-image-to-text",
+      "*.input.jpeg": "req-image-to-text",
+      "*.input.png": "req-image-to-text",
+      "*.input.webp": "req-image-to-text",
+      "*.vision.json": "ai-vision"
+    }
+  },
+  "settings": {
+    "ai-vision": {
+      "prompt": "Describe the image accurately and concretely. Transcribe all visible text verbatim. Separate direct observations from uncertain interpretations. Do not invent details.",
+      "output": [
+        {
+          "suffix": "openai",
+          "provider": "openai",
+          "model": "gpt-5.6"
+        },
+        {
+          "suffix": "google",
+          "provider": "google",
+          "model": "gemini-3.5-flash"
+        },
+        {
+          "suffix": "anthropic",
+          "provider": "anthropic",
+          "model": "claude-sonnet-4-5"
+        }
+      ]
+    },
+    "req-image-to-text": {
+      "outputNamingConvention": "sameName"
+    }
+  }
+}

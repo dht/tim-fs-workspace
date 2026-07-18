@@ -1,0 +1,57 @@
+{
+  "id": "example-text-to-image",
+  "title": "Text to Image",
+  "description": "Compares image generation outputs across configured text-to-image providers.",
+  "global": {
+    "meta": {
+      "location": "source"
+    }
+  },
+  "triggers": {
+    "create": {
+      "*.prompt.txt": "req-text-to-image",
+      "*.image.json": "ai-image"
+    },
+    "update": {
+      "*.prompt.txt": "req-text-to-image",
+      "*.image.json": "ai-image"
+    }
+  },
+  "settings": {
+    "ai-image": {
+      "output": [
+        {
+          "suffix": "openai",
+          "provider": "openai",
+          "model": "gpt-image-2",
+          "size": "1024x1536",
+          "quality": "medium",
+          "outputFormat": "png"
+        },
+        {
+          "suffix": "google",
+          "provider": "google",
+          "model": "gemini-3-pro-image",
+          "aspectRatio": "2:3",
+          "imageSize": "2K"
+        },
+        {
+          "disabled": true,
+          "suffix": "bytedance",
+          "provider": "bytedance",
+          "model": "seedream-5-0-260128",
+          "size": "2496x1664",
+          "outputFormat": "png",
+          "providerOptions": {
+            "bytedance": {
+              "watermark": false
+            }
+          }
+        }
+      ]
+    },
+    "req-text-to-image": {
+      "outputNamingConvention": "sameName"
+    }
+  }
+}

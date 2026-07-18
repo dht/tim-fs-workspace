@@ -1,0 +1,50 @@
+{
+  "id": "example-speech-to-text",
+  "title": "Speech to Text",
+  "description": "Compares speech transcription outputs across configured AI transcription providers.",
+  "triggers": {
+    "create": {
+      "*.input.mp3": "transcribe-audio",
+      "*.input.m4a": "transcribe-audio",
+      "*.input.wav": "transcribe-audio"
+    },
+    "update": {
+      "*.input.mp3": "transcribe-audio",
+      "*.input.m4a": "transcribe-audio",
+      "*.input.wav": "transcribe-audio"
+    }
+  },
+  "settings": {
+    "transcription": {
+      "mode": "chunked",
+      "prompt": "Transcribe accurately. Preserve the spoken language, punctuation, names, numbers, and meaningful disfluencies.",
+      "partSeconds": 1200,
+      "overlapSeconds": 2,
+      "parallelLimit": 3,
+      "maxUploadMb": 24,
+      "progressWriteIntervalMs": 1000,
+      "waitForStableFile": true,
+      "stableFileSamples": 3,
+      "stableFileIntervalMs": 1000
+    },
+    "ai-transcription": {
+      "output": [
+        {
+          "suffix": "openai",
+          "provider": "openai",
+          "model": "gpt-4o-transcribe"
+        },
+        {
+          "suffix": "google",
+          "provider": "google",
+          "model": "gemini-3.5-flash"
+        },
+        {
+          "suffix": "elevenlabs",
+          "provider": "elevenlabs",
+          "model": "scribe_v2"
+        }
+      ]
+    }
+  }
+}

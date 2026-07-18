@@ -1,0 +1,30 @@
+{
+  "id": "example-text-to-video",
+  "title": "Text to Video",
+  "description": "Generates a short video from a Markdown prompt file.",
+  "triggers": {
+    "create": {
+      "*.prompt.md": "ai-video"
+    },
+    "update": {
+      "*.prompt.md": "ai-video"
+    }
+  },
+  "settings": {
+    "ai-video": {
+      "output": {
+        "provider": "bytedance",
+        "model": "dreamina-seedance-2-0-260128",
+        "aspectRatio": "16:9",
+        "resolution": "864x496",
+        "duration": 4,
+        "providerOptions": {
+          "bytedance": {
+            "generateAudio": true,
+            "watermark": false
+          }
+        }
+      }
+    }
+  }
+}

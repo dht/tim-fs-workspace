@@ -1,0 +1,16 @@
+{
+  "id": "tim-fs-workspace-examples",
+  "title": "TIM Filesystem Workspace Examples",
+  "description": "Minimal example watch folders for common TIM image, text, audio, video, and character workflows.",
+  "global": {
+    "intermediates": {
+      "location": "workspace",
+      "directory": "_temp"
+    },
+    "meta": {
+      "location": "workspace",
+      "directory": "_meta"
+    }
+  },
+  "settings": {}
+}

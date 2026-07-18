@@ -1,0 +1,40 @@
+{
+  "id": "example-clay-character",
+  "title": "Clay Character with a Local Prompt",
+  "description": "Creates a handcrafted clay character portrait from an input image using a local prompt.",
+  "triggers": {
+    "delay": "5s",
+    "create": {
+      "input.*.jpg": "req-image-to-image",
+      "input.*.jpeg": "req-image-to-image",
+      "input.*.png": "req-image-to-image",
+      "input.*.webp": "req-image-to-image",
+      "*.image.json": "ai-image"
+    },
+    "update": {
+      "input.*.jpg": "req-image-to-image",
+      "input.*.jpeg": "req-image-to-image",
+      "input.*.png": "req-image-to-image",
+      "input.*.webp": "req-image-to-image",
+      "*.image.json": "ai-image"
+    }
+  },
+  "settings": {
+    "req-image-to-image": {
+      "outputNamingConvention": "inputOutputPair",
+      "promptId": "clay",
+      "sourceImageAsReference": true,
+      "sourceImageReferenceTypes": [
+        "character"
+      ]
+    },
+    "ai-image": {
+      "output": {
+        "provider": "google",
+        "model": "gemini-3-pro-image",
+        "aspectRatio": "3:2",
+        "imageSize": "2K"
+      }
+    }
+  }
+}
